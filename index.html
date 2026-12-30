@@ -14,7 +14,8 @@
   <meta name="theme-color" content="#070B16" />
 
   <!-- Favicon em SVG -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='16' fill='%230d1729' stroke='%2364748b' stroke-width='2' stroke-opacity='0.5'/><g fill='none' stroke-linecap='round'><circle cx='32' cy='32' r='6.5' stroke='%237dd3fc' stroke-width='2.8'/><path d='M32 25.5c6-7 15-5 17 2' stroke='%2338bdf8' stroke-width='2.6'/><path d='M38.5 32c7 6 5 15-2 17' stroke='%2338bdf8' stroke-width='2.6'/><path d='M32 38.5c-6 7-15 5-17-2' stroke='%2338bdf8' stroke-width='2.6'/><path d='M25.5 32c-7-6-5-15 2-17' stroke='%2338bdf8' stroke-width='2.6'/><path d='M36.5 27.5c7-4 13 1 11 8' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/><path d='M36.5 36.5c4 7-1 13-8 11' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/><path d='M27.5 36.5c-7 4-13-1-11-8' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/><path d='M27.5 27.5c-4-7 1-13 8-11' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/></g></svg>" />  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='16' fill='%230d1729' stroke='%2364748b' stroke-width='2' stroke-opacity='0.5'/><g fill='none' stroke-linecap='round'><circle cx='32' cy='32' r='6.5' stroke='%237dd3fc' stroke-width='2.8'/><path d='M32 25.5c6-7 15-5 17 2' stroke='%2338bdf8' stroke-width='2.6'/><path d='M38.5 32c7 6 5 15-2 17' stroke='%2338bdf8' stroke-width='2.6'/><path d='M32 38.5c-6 7-15 5-17-2' stroke='%2338bdf8' stroke-width='2.6'/><path d='M25.5 32c-7-6-5-15 2-17' stroke='%2338bdf8' stroke-width='2.6'/><path d='M36.5 27.5c7-4 13 1 11 8' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/><path d='M36.5 36.5c4 7-1 13-8 11' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/><path d='M27.5 36.5c-7 4-13-1-11-8' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/><path d='M27.5 27.5c-4-7 1-13 8-11' stroke='%2360a5fa' stroke-width='2.2' stroke-opacity='0.85'/></g></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -118,6 +119,7 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
+      gap: 10px;
     }
     .brand {
       display: flex;
@@ -125,11 +127,6 @@
       gap: 10px;
       cursor: pointer;
       user-select: none;
-    }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
     }
     .brand-text strong {
       display: block;
@@ -240,7 +237,7 @@
     main { flex: 1; display: flex; flex-direction: column; }
     .tab-panel {
       display: none;
-      padding: 36px 0 54px;
+      padding: 36px 0 84px;
     }
     .tab-panel.active {
       display: block;
@@ -564,6 +561,13 @@
       background: rgba(230, 163, 107, 0.14);
       border: 1px solid rgba(230, 163, 107, 0.32);
     }
+    .service-price {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--sky);
+      margin-bottom: 10px;
+    }
     .service-card h3 {
       font-family: 'Orbitron', sans-serif;
       font-size: 0.98rem;
@@ -574,12 +578,12 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       line-height: 1.55;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       flex: 1;
     }
     .service-features {
       list-style: none;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: grid;
       gap: 6px;
     }
@@ -726,7 +730,28 @@
     }
     .info-item span { font-size: 0.9rem; color: #FFFFFF; }
 
-    /* Modal de Detalhes do Produto */
+    /* Barra flutuante de pedido */
+    .cart-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563EB, #0ea5e9);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.86rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    .cart-fab.visible { display: inline-flex; }
+
+    /* Modal de Detalhes e Carrinho */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -740,7 +765,9 @@
     .modal-overlay.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
       background: linear-gradient(155deg, #10182A 0%, #0d2144 100%);
       border: 1px solid rgba(56, 189, 248, 0.5);
       border-radius: 22px;
@@ -820,6 +847,31 @@
       flex-wrap: wrap;
       gap: 10px;
       justify-content: flex-end;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .field-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .field-mini label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .field-mini input {
+      background: #070B16;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #FFFFFF;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
     }
 
     /* Footer */
@@ -939,24 +991,28 @@
       <div class="nav-top">
         <div class="brand" onclick="openTab('inicio')">
           <svg width="45" height="45" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d1729" stroke="#64748b" stroke-width="2" stroke-opacity="0.5"/>
-  <g fill="none" stroke-linecap="round">
-    <circle cx="32" cy="32" r="6.5" stroke="#7dd3fc" stroke-width="2.8"/>
-    <path d="M32 25.5c6-7 15-5 17 2" stroke="#38bdf8" stroke-width="2.6"/>
-    <path d="M38.5 32c7 6 5 15-2 17" stroke="#38bdf8" stroke-width="2.6"/>
-    <path d="M32 38.5c-6 7-15 5-17-2" stroke="#38bdf8" stroke-width="2.6"/>
-    <path d="M25.5 32c-7-6-5-15 2-17" stroke="#38bdf8" stroke-width="2.6"/>
-    <path d="M36.5 27.5c7-4 13 1 11 8" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
-    <path d="M36.5 36.5c4 7-1 13-8 11" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
-    <path d="M27.5 36.5c-7 4-13-1-11-8" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
-    <path d="M27.5 27.5c-4-7 1-13 8-11" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
-  </g>
-</svg>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d1729" stroke="#64748b" stroke-width="2" stroke-opacity="0.5"/>
+            <g fill="none" stroke-linecap="round">
+              <circle cx="32" cy="32" r="6.5" stroke="#7dd3fc" stroke-width="2.8"/>
+              <path d="M32 25.5c6-7 15-5 17 2" stroke="#38bdf8" stroke-width="2.6"/>
+              <path d="M38.5 32c7 6 5 15-2 17" stroke="#38bdf8" stroke-width="2.6"/>
+              <path d="M32 38.5c-6 7-15 5-17-2" stroke="#38bdf8" stroke-width="2.6"/>
+              <path d="M25.5 32c-7-6-5-15 2-17" stroke="#38bdf8" stroke-width="2.6"/>
+              <path d="M36.5 27.5c7-4 13 1 11 8" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
+              <path d="M36.5 36.5c4 7-1 13-8 11" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
+              <path d="M27.5 36.5c-7 4-13-1-11-8" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
+              <path d="M27.5 27.5c-4-7 1-13 8-11" stroke="#60a5fa" stroke-width="2.2" stroke-opacity="0.85"/>
+            </g>
+          </svg>
           <div class="brand-text">
             <strong>CG VORTEX</strong>
             <span>Studio</span>
           </div>
         </div>
+
+        <button class="btn btn-outline btn-sm" type="button" onclick="openCartModal()">
+          🛒 Pedido (<span id="cartCountHeader">0</span>)
+        </button>
       </div>
 
       <nav class="nav-tabs" aria-label="Navegação principal">
@@ -1104,7 +1160,7 @@
         <div class="section-header">
           <div class="section-tag">🚀 Catálogo de Soluções</div>
           <h2>O que a CG Vortex Entrega</h2>
-          <p>Escolha um modelo para ver todos os detalhes dentro do próprio site antes de decidir.</p>
+          <p>Escolha um modelo para ver todos os detalhes ou adicionar ao seu pedido.</p>
         </div>
 
         <div class="services-grid">
@@ -1114,12 +1170,16 @@
               <span class="service-cat">Esportes</span>
             </div>
             <h3>Sistema de Campeonatos</h3>
+            <div class="service-price">R$ 350,00</div>
             <p>Organização profissional para torneios de futsal, futebol e jogos escolares, sem depender de PDF em grupo.</p>
             <ul class="service-features">
               <li>Tabela e artilharia</li>
               <li>Placar ao vivo</li>
               <li>Pronto pro celular</li>
             </ul>
+            <button class="btn btn-red btn-sm" style="width:100%; margin-bottom:8px;" onclick="addToCart('campeonato')">
+              + Adicionar ao Pedido
+            </button>
             <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('campeonato')">
               Ver detalhes
             </button>
@@ -1131,12 +1191,16 @@
               <span class="service-cat">Comércio</span>
             </div>
             <h3>Cardápio &amp; Catálogo</h3>
+            <div class="service-price">R$ 200,00</div>
             <p>Página rápida para mostrar seus produtos, fotos e preços com organização de vitrine.</p>
             <ul class="service-features">
               <li>Categorias e busca rápida</li>
               <li>Fotos e preços claros</li>
               <li>Link direto pro cliente</li>
             </ul>
+            <button class="btn btn-red btn-sm" style="width:100%; margin-bottom:8px;" onclick="addToCart('cardapio')">
+              + Adicionar ao Pedido
+            </button>
             <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('cardapio')">
               Ver detalhes
             </button>
@@ -1148,12 +1212,16 @@
               <span class="service-cat">Instagram</span>
             </div>
             <h3>Link na Bio</h3>
+            <div class="service-price">R$ 80,00</div>
             <p>Cartão digital moderno para concentrar contatos, localização, cardápio e redes sociais em um único link.</p>
             <ul class="service-features">
               <li>Visual com a sua marca</li>
               <li>Botões organizados</li>
               <li>Abre em 1 segundo</li>
             </ul>
+            <button class="btn btn-red btn-sm" style="width:100%; margin-bottom:8px;" onclick="addToCart('bio')">
+              + Adicionar ao Pedido
+            </button>
             <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('bio')">
               Ver detalhes
             </button>
@@ -1165,12 +1233,16 @@
               <span class="service-cat">Sob Medida</span>
             </div>
             <h3>Site &amp; Painel Simples</h3>
+            <div class="service-price">R$ 450,00</div>
             <p>Para quem quer uma página própria ou um painel simples para organizar encomendas, clientes e pagamentos.</p>
             <ul class="service-features">
               <li>Layout personalizado</li>
               <li>Leve e sem travamentos</li>
               <li>Fácil de usar no dia a dia</li>
             </ul>
+            <button class="btn btn-red btn-sm" style="width:100%; margin-bottom:8px;" onclick="addToCart('painel')">
+              + Adicionar ao Pedido
+            </button>
             <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('painel')">
               Ver detalhes
             </button>
@@ -1224,7 +1296,7 @@
             </details>
             <details class="faq-item">
               <summary>Como faço para tirar uma dúvida ou pedir orçamento?</summary>
-              <p>É só ir na aba <strong>Contato</strong> e chamar no WhatsApp ou Instagram quando você já tiver visto os modelos e quiser conversar.</p>
+              <p>É só adicionar ao pedido no catálogo ou ir na aba <strong>Contato</strong> e chamar no WhatsApp ou Instagram.</p>
             </details>
           </div>
         </div>
@@ -1267,6 +1339,10 @@
     </section>
   </main>
 
+  <button id="cartFab" class="cart-fab" type="button" onclick="openCartModal()">
+    🛒 Ver Pedido (<span id="cartCountFab">0</span>) • <span id="cartTotalFab">R$ 0,00</span>
+  </button>
+
   <!-- Modal de Detalhes -->
   <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target === this) closeModal()">
     <div class="modal-card">
@@ -1281,11 +1357,35 @@
       </div>
 
       <div class="modal-actions">
+        <button class="btn btn-red btn-sm" id="modalAddBtn" type="button">+ Adicionar ao Pedido</button>
         <button class="btn btn-outline btn-sm" type="button" onclick="closeModal()">Fechar</button>
         <a id="modalWaLink" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
-          Tenho interesse / Tirar dúvida
+          Tirar dúvida no WhatsApp
         </a>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Carrinho / Finalizar Pedido -->
+  <div id="cartModal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target === this) closeCartModal()">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeCartModal()" aria-label="Fechar janela">×</button>
+      <span class="modal-badge">Resumo do Pedido</span>
+      <h3>Finalizar Solicitação</h3>
+      <div id="cartItemsList" class="modal-box"></div>
+      <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:14px;">
+        <span>Total estimado</span>
+        <span id="cartTotalModal" style="color:var(--sky); font-family:'Orbitron',sans-serif;">R$ 0,00</span>
+      </div>
+      <form id="checkoutForm">
+        <div class="field-mini"><label>Seu nome / Empresa *</label><input id="cliNome" type="text" required placeholder="Ex: João Silva" /></div>
+        <div class="field-mini"><label>WhatsApp *</label><input id="cliFone" type="text" required placeholder="(91) 90000-0000" /></div>
+        <div class="field-mini"><label>Observações</label><input id="cliObs" type="text" placeholder="Cores, prazo, detalhes..." /></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-red btn-sm">Registrar Pedido</button>
+          <a id="checkoutWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Enviar no WhatsApp</a>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1301,11 +1401,14 @@
 
   <script>
     const VALID_TABS = ['inicio', 'projetos', 'servicos', 'contato'];
+    const ADMIN_STORAGE_KEY = 'cg_vortex_admin_v2_demo';
+    const CART_KEY = 'cg_vortex_cart_v1';
 
     const CATALOG_DATA = {
       campeonato: {
         badge: 'Esportes & Torneios',
         title: 'Sistema de Campeonatos',
+        preco: 350,
         desc: 'Feito para organizadores de futsal, futebol e jogos escolares que querem passar credibilidade e parar de mandar tabela em PDF nos grupos.',
         items: [
           'Página pública leve para abrir em qualquer celular',
@@ -1318,6 +1421,7 @@
       cardapio: {
         badge: 'Comércio Local',
         title: 'Cardápio & Catálogo Digital',
+        preco: 200,
         desc: 'Ideal para lanchonetes, lojas e autônomos que precisam mostrar seus produtos de forma limpa e organizada no link do Instagram ou WhatsApp.',
         items: [
           'Produtos separados por categoria com foto e preço',
@@ -1330,6 +1434,7 @@
       bio: {
         badge: 'Presença Digital',
         title: 'Link na Bio Profissional',
+        preco: 80,
         desc: 'Um cartão de visitas digital rápido para substituir links comuns e deixar o perfil da sua empresa ou projeto com cara profissional.',
         items: [
           'Design alinhado com as cores da sua marca',
@@ -1342,6 +1447,7 @@
       painel: {
         badge: 'Organização & Controle',
         title: 'Site & Painel Simples',
+        preco: 450,
         desc: 'Pensado para pequenos negócios que querem sair do caderno e acompanhar encomendas, clientes e pagamentos em uma tela simples.',
         items: [
           'Resumo rápido de vendas e valores a receber',
@@ -1352,6 +1458,91 @@
         waText: 'Olá Gustavo! Vi os detalhes do Site & Painel Simples no site da CG Vortex e queria tirar uma dúvida.'
       }
     };
+
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    let currentModalKey = null;
+
+    function fmtBRL(v) {
+      return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      const count = cart.reduce((a, b) => a + b.qtd, 0);
+      const total = cart.reduce((a, b) => a + b.preco * b.qtd, 0);
+      document.getElementById('cartCountHeader').textContent = count;
+      document.getElementById('cartCountFab').textContent = count;
+      document.getElementById('cartTotalFab').textContent = fmtBRL(total);
+      document.getElementById('cartFab').classList.toggle('visible', count > 0);
+    }
+
+    function addToCart(key) {
+      const item = CATALOG_DATA[key];
+      if (!item) return;
+      const ex = cart.find(x => x.key === key);
+      if (ex) ex.qtd += 1;
+      else cart.push({ key, title: item.title, preco: item.preco, qtd: 1 });
+      saveCart();
+      closeModal();
+      openCartModal();
+    }
+
+    function removeFromCart(key) {
+      cart = cart.filter(x => x.key !== key);
+      saveCart();
+      renderCartModal();
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.remove('open');
+    }
+
+    function renderCartModal() {
+      const box = document.getElementById('cartItemsList');
+      const total = cart.reduce((a, b) => a + b.preco * b.qtd, 0);
+      document.getElementById('cartTotalModal').textContent = fmtBRL(total);
+      box.innerHTML = cart.length
+        ? cart.map(i => `<div class="cart-item"><div><strong>${i.title}</strong> ×${i.qtd}<br/><small style="color:var(--sky);">${fmtBRL(i.preco * i.qtd)}</small></div><button type="button" class="btn btn-ghost btn-sm" onclick="removeFromCart('${i.key}')">Remover</button></div>`).join('')
+        : '<div style="color:var(--text-muted);font-size:0.88rem;">Nenhum item no pedido ainda.</div>';
+      const resumo = cart.map(i => `- ${i.title} (x${i.qtd})`).join('%0A');
+      document.getElementById('checkoutWaBtn').href = `https://wa.me/5591985148034?text=${encodeURIComponent('Olá Gustavo! Quero pedir:%0A')}${resumo}%0ATotal: ${encodeURIComponent(fmtBRL(total))}`;
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!cart.length) return alert('Adicione pelo menos 1 item do catálogo.');
+      const nome = document.getElementById('cliNome').value.trim();
+      const fone = document.getElementById('cliFone').value.trim();
+      const obs = document.getElementById('cliObs').value.trim();
+      const total = cart.reduce((a, b) => a + b.preco * b.qtd, 0);
+      const servicosTxt = cart.map(i => `${i.title} (x${i.qtd})`).join(', ');
+      const hoje = new Date().toISOString().slice(0, 10);
+
+      let adminData;
+      try { adminData = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || 'null'); } catch { adminData = null; }
+      if (!adminData) {
+        adminData = { settings: { nome: 'CG Vortex Studio', responsavel: 'Gustavo Nunes', cidade: 'Mocajuba - PA', pix: '' }, clientes: [], servicos: [], pedidos: [], projetos: [], financeiro: [] };
+      }
+
+      const nextId = (arr) => arr.length ? Math.max(...arr.map(x => x.id || 0)) + 1 : 1;
+      if (!adminData.clientes.some(c => c.nome.toLowerCase() === nome.toLowerCase())) {
+        adminData.clientes.push({ id: nextId(adminData.clientes), nome, telefone: fone, instagram: '', cidade: 'Mocajuba - PA' });
+      }
+      adminData.pedidos.push({ id: nextId(adminData.pedidos), cliente: nome, servico: servicosTxt, valor: total, status: 'Orçamento', pago: false, obs: obs || `Fone: ${fone}`, data: hoje });
+      adminData.financeiro.push({ id: nextId(adminData.financeiro), tipo: 'Entrada', status: 'Pendente', desc: `Pedido site: ${servicosTxt} (${nome})`, valor: total, data: hoje });
+
+      localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminData));
+      cart = [];
+      saveCart();
+      e.target.reset();
+      closeCartModal();
+      alert('Pedido registrado! Já aparece na aba Pedidos do Painel Admin.');
+    });
 
     function openTab(tabName, updateHash = true) {
       if (!VALID_TABS.includes(tabName)) tabName = 'inicio';
@@ -1374,14 +1565,16 @@
     function openModal(key) {
       const data = CATALOG_DATA[key];
       if (!data) return;
+      currentModalKey = key;
 
       document.getElementById('modalBadge').textContent = data.badge;
-      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalTitle').textContent = `${data.title} — ${fmtBRL(data.preco)}`;
       document.getElementById('modalDesc').textContent = data.desc;
 
       const list = document.getElementById('modalList');
       list.innerHTML = data.items.map(item => `<li>${item}</li>`).join('');
 
+      document.getElementById('modalAddBtn').onclick = () => addToCart(currentModalKey);
       const waLink = document.getElementById('modalWaLink');
       waLink.href = `https://wa.me/5591985148034?text=${encodeURIComponent(data.waText)}`;
 
@@ -1393,7 +1586,7 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') { closeModal(); closeCartModal(); }
     });
 
     function syncTabFromHash() {
@@ -1403,7 +1596,10 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', syncTabFromHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      syncTabFromHash();
+      saveCart();
+    });
     window.addEventListener('hashchange', syncTabFromHash);
   </script>
 </body>
