@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CG Vortex Studio | Sites & Sistemas Sob Medida</title>
+  <meta name="description" content="Criação de sites ultrarrápidos, painéis administrativos e sistemas completos para campeonatos e negócios locais. Desenvolvido por Gustavo Nunes — CG Vortex Studio." />
+
+  <!-- Open Graph (prévia arrumada no WhatsApp e redes sociais) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CG Vortex Studio | Sites & Sistemas Sob Medida" />
+  <meta property="og:description" content="Sistemas leves e organizados para campeonatos, cardápios digitais e negócios locais em Mocajuba - PA." />
+  <meta property="og:url" content="https://thefluygusta.github.io/cg-vortex-studio/" />
+  <meta name="theme-color" content="#070B16" />
+
+  <!-- Favicon em SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='vg' x1='0' y1='0' x2='64' y2='64'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='50%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%23E6A36B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2310182A' stroke='url(%23vg)' stroke-width='2.5'/%3E%3Cpath d='M32 13c10.5 0 19 8.5 19 19s-8.5 19-19 19c-8.5 0-15-6.5-15-14s5.5-12 12-12 9.5 4.2 9.5 8.5-3.2 6.5-6.5 6.5' stroke='url(%23vg)' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='3.2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-navy: #070B16;
+      --bg-card: #10182A;
+      --text-main: #FFFFFF;
+      --text-muted: #a5b4cf;
+      --red: #EF233C;
+      --copper: #c87d4b;
+      --copper-light: #E6A36B;
+      --blue: #2563EB;
+      --sky: #38BDF8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 50% 24%, rgba(37, 99, 235, 0.34) 0%, rgba(16, 24, 42, 0.18) 32%, rgba(7, 11, 22, 0) 64%),
+        radial-gradient(circle at 85% 65%, rgba(230, 163, 107, 0.14) 0%, rgba(7, 11, 22, 0) 48%),
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Ultra-light GPU Vortex */
+    .vortex-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .vortex-svg {
+      position: absolute;
+      top: 56px;
+      width: min(560px, 130vw);
+      height: min(560px, 130vw);
+      opacity: 0.88;
+      will-change: transform;
+      animation: spinSlow 32s linear infinite;
+    }
+    .vortex-svg-outer {
+      position: absolute;
+      top: 26px;
+      width: min(620px, 146vw);
+      height: min(620px, 146vw);
+      opacity: 0.55;
+      will-change: transform;
+      animation: spinReverse 48s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg) translateZ(0); }
+      to { transform: rotate(360deg) translateZ(0); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg) translateZ(0); }
+      to { transform: rotate(0deg) translateZ(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vortex-svg, .vortex-svg-outer { animation: none; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header 100% sólido */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #070B16;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 0;
+    }
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
+    .brand-text span {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.64rem;
+      letter-spacing: 0.28em;
+      color: var(--copper-light);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(16, 24, 42, 0.95);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .tab-btn:hover { color: #FFFFFF; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.62), rgba(56, 189, 248, 0.34));
+      color: #FFFFFF;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-red {
+      background: linear-gradient(180deg, #ff3b4e 0%, #EF233C 55%, #991120 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 0 24px rgba(239, 35, 60, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 130, 145, 0.45);
+    }
+    .btn-red:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(239, 35, 60, 0.65), 0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+    .btn-outline {
+      background: rgba(16, 24, 42, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.22);
+    }
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: #7dd3fc;
+      background: rgba(37, 99, 235, 0.28);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--copper-light);
+      border: 1px solid rgba(230, 163, 107, 0.38);
+    }
+    .btn-ghost:hover {
+      background: rgba(230, 163, 107, 0.14);
+      border-color: var(--copper-light);
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      gap: 6px;
+    }
+
+    /* Tab Panels */
+    main { flex: 1; display: flex; flex-direction: column; }
+    .tab-panel {
+      display: none;
+      padding: 36px 0 54px;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      text-align: center;
+      padding: 28px 0 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(16, 24, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.55rem, 10vw, 4.9rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #FFFFFF 0%, #f1f5f9 45%, #94a3b8 76%, #e2e8f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.38));
+    }
+    .studio-sub {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.45rem, 5.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      margin-top: 4px;
+      padding-left: 0.32em;
+      background: linear-gradient(180deg, #ffe2c6 0%, #E6A36B 48%, #a65728 85%, #d98952 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-author {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .hero-desc {
+      max-width: 580px;
+      margin: 16px auto 28px;
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.65;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Neon Glass Badges */
+    .glass-badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 30px auto 0;
+    }
+    .float-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 24, 42, 0.94), rgba(22, 40, 74, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .fc-icon { color: var(--sky); font-size: 1rem; }
+
+    /* Section Headers */
+    .section-header { margin-bottom: 26px; text-align: center; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 8px;
+    }
+    .section-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .section-header p { color: var(--text-muted); margin-top: 6px; font-size: 0.95rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    /* Projects Grid */
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .project-card {
+      background: linear-gradient(160deg, rgba(16, 24, 42, 0.95), rgba(11, 20, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.78);
+    }
+    .project-preview {
+      height: 215px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .project-preview.preview-has-img {
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      height: 195px;
+    }
+    .project-shot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .project-card:hover .project-shot { transform: scale(1.03); }
+    .preview-copao {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(16, 185, 129, 0.28), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.3), transparent 55%),
+        linear-gradient(145deg, #04120d 0%, #091829 60%, #10182A 100%);
+    }
+    .preview-jogos {
+      background:
+        radial-gradient(circle at 25% 25%, rgba(37, 99, 235, 0.34), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.26), transparent 55%),
+        linear-gradient(145deg, #070B16 0%, #10182A 55%, #162a52 100%);
+    }
+    .device-laptop {
+      width: 92%;
+      max-width: 340px;
+      background: rgba(7, 11, 22, 0.94);
+      border: 1.5px solid rgba(56, 189, 248, 0.38);
+      border-radius: 14px;
+      padding: 12px 14px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mock-dots { display: flex; gap: 5px; }
+    .mock-dots span { width: 7px; height: 7px; border-radius: 50%; }
+    .mock-dots span:nth-child(1) { background: #ef4444; }
+    .mock-dots span:nth-child(2) { background: #f59e0b; }
+    .mock-dots span:nth-child(3) { background: #22c55e; }
+    .mock-label {
+      text-align: center;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--copper-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .mock-score {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .mock-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .mock-bar {
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .project-body h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+    }
+    .tag-copper {
+      background: rgba(230, 163, 107, 0.2);
+      border-color: rgba(230, 163, 107, 0.45);
+      color: var(--copper-light);
+    }
+    .project-links {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Services / Catálogo */
+    .services-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .service-card {
+      background: linear-gradient(155deg, rgba(16, 24, 42, 0.95), rgba(14, 28, 56, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); border-color: var(--copper-light); }
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(230, 163, 107, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .service-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--copper-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(230, 163, 107, 0.14);
+      border: 1px solid rgba(230, 163, 107, 0.32);
+    }
+    .service-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .service-features {
+      list-style: none;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .service-features li {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .service-features li::before {
+      content: "✓";
+      color: var(--sky);
+      font-weight: 800;
+    }
+
+    /* Process (Como Funciona) */
+    .process-section {
+      margin-top: 46px;
+      padding-top: 38px;
+      border-top: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .step-card {
+      background: linear-gradient(155deg, rgba(16, 24, 42, 0.95), rgba(14, 28, 56, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--copper-light);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(230, 163, 107, 0.22));
+      border: 1px solid rgba(230, 163, 107, 0.45);
+      margin-bottom: 14px;
+    }
+    .step-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .step-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; }
+
+    /* FAQ */
+    .faq-section {
+      margin-top: 46px;
+      padding-top: 38px;
+      border-top: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: linear-gradient(155deg, rgba(16, 24, 42, 0.95), rgba(14, 28, 56, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      color: var(--sky);
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--copper-light);
+    }
+    .faq-item p {
+      padding: 0 18px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* Contact */
+    .cta-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, rgba(16, 24, 42, 0.95), rgba(20, 42, 82, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 24px;
+      padding: 38px 24px;
+      text-align: center;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+    .cta-box h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.3rem, 4vw, 1.95rem);
+      margin-bottom: 12px;
+    }
+    .cta-box p { color: #cbd5e1; max-width: 520px; margin: 0 auto 24px; line-height: 1.6; }
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .info-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(7, 11, 22, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+    .info-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--copper-light);
+      margin-bottom: 3px;
+    }
+    .info-item span { font-size: 0.9rem; color: #FFFFFF; }
+
+    /* Modal de Detalhes do Produto */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 15, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(155deg, #10182A 0%, #0d2144 100%);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      position: relative;
+      animation: fadeUp 0.2s ease;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(7, 11, 22, 0.72);
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { border-color: var(--copper-light); }
+    .modal-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--copper-light);
+      margin-bottom: 8px;
+    }
+    .modal-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .modal-box {
+      background: rgba(7, 11, 22, 0.62);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .modal-box strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+    .modal-list li {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .modal-list li::before {
+      content: "✓";
+      color: var(--copper-light);
+      font-weight: 800;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(56, 189, 248, 0.18);
+      background: rgba(7, 11, 22, 0.95);
+      padding: 20px 0;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--sky); }
+
+    @media (min-width: 760px) {
+      .vortex-svg { top: 40px; width: 640px; height: 640px; }
+      .vortex-svg-outer { top: 0; width: 720px; height: 720px; }
+      .nav {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        padding: 0;
+      }
+      .nav-top { width: auto; }
+      .nav-tabs { display: flex; gap: 6px; padding: 5px; }
+      .tab-btn { padding: 8px 16px; font-size: 0.88rem; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-preview.preview-has-img { height: 230px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .contact-info-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-content { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    @media (min-width: 1120px) {
+      .hero-wrap { padding: 62px 0 42px; }
+      .glass-badges { position: static; display: block; margin: 0; max-width: none; }
+      .float-card { position: absolute; padding: 12px 18px; font-size: 0.85rem; }
+      .fc-1 { top: 48px; left: 10px; }
+      .fc-2 { top: 68px; right: 16px; }
+      .fc-3 { bottom: 20px; left: 42px; }
+      .fc-4 { bottom: 32px; right: 32px; }
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Vórtex Neon Ultra-Leve em SVG -->
+  <div class="vortex-stage" aria-hidden="true">
+    <svg class="vortex-svg-outer" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gOuter1" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+          <stop offset="50%" stop-color="#2563EB" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#E6A36B" stop-opacity="0.6"/>
+        </linearGradient>
+      </defs>
+      <circle cx="300" cy="300" r="245" stroke="url(#gOuter1)" stroke-width="1.5" stroke-dasharray="18 14"/>
+      <path d="M300 45 C445 45, 555 160, 545 305 C538 415, 455 505, 345 532" stroke="#2563EB" stroke-opacity="0.24" stroke-width="14" stroke-linecap="round"/>
+      <path d="M300 45 C445 45, 555 160, 545 305 C538 415, 455 505, 345 532" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M300 555 C155 555, 45 440, 55 295 C62 185, 145 95, 255 68" stroke="#c87d4b" stroke-opacity="0.18" stroke-width="12" stroke-linecap="round"/>
+      <path d="M300 555 C155 555, 45 440, 55 295 C62 185, 145 95, 255 68" stroke="#E6A36B" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="110" cy="175" r="2.5" fill="#e0f2fe"/>
+      <circle cx="492" cy="142" r="2" fill="#E6A36B"/>
+      <circle cx="510" cy="410" r="2.5" fill="#38BDF8"/>
+      <circle cx="135" cy="465" r="2" fill="#E6A36B"/>
+    </svg>
+
+    <svg class="vortex-svg" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+          <stop offset="45%" stop-color="#2563EB" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#070B16" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="armBlue" x1="80" y1="80" x2="520" y2="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7dd3fc"/>
+          <stop offset="50%" stop-color="#2563EB"/>
+          <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.15"/>
+        </linearGradient>
+        <linearGradient id="armCopper" x1="520" y1="80" x2="80" y2="520" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E6A36B"/>
+          <stop offset="50%" stop-color="#38BDF8"/>
+          <stop offset="100%" stop-color="#2563EB" stop-opacity="0.1"/>
+        </linearGradient>
+      </defs>
+
+      <circle cx="300" cy="300" r="270" fill="url(#coreGlow)"/>
+      <circle cx="300" cy="300" r="175" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="2"/>
+      <circle cx="300" cy="300" r="175" stroke="#2563EB" stroke-opacity="0.16" stroke-width="14"/>
+      <path d="M300 120 C405 120, 485 205, 475 310 C465 405, 385 465, 290 455 C210 448, 155 380, 165 300" stroke="#2563EB" stroke-opacity="0.24" stroke-width="16" stroke-linecap="round"/>
+      <path d="M300 120 C405 120, 485 205, 475 310 C465 405, 385 465, 290 455 C210 448, 155 380, 165 300" stroke="url(#armBlue)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M300 480 C195 480, 115 395, 125 290 C135 195, 215 135, 310 145 C390 152, 445 220, 435 300" stroke="#0284c7" stroke-opacity="0.22" stroke-width="16" stroke-linecap="round"/>
+      <path d="M300 480 C195 480, 115 395, 125 290 C135 195, 215 135, 310 145 C390 152, 445 220, 435 300" stroke="url(#armCopper)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M180 180 C250 110, 370 115, 435 190 C495 260, 485 370, 415 430" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="2" stroke-linecap="round"/>
+      <path d="M420 420 C350 490, 230 485, 165 410 C105 340, 115 230, 185 170" stroke="#E6A36B" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="445" cy="185" r="3" fill="#FFFFFF"/>
+      <circle cx="155" cy="415" r="2.8" fill="#7dd3fc"/>
+      <circle cx="420" cy="435" r="2.5" fill="#E6A36B"/>
+      <circle cx="185" cy="155" r="2.2" fill="#38BDF8"/>
+      <circle cx="505" cy="295" r="2.4" fill="#FFFFFF"/>
+      <circle cx="95" cy="310" r="2.4" fill="#38BDF8"/>
+    </svg>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="nav-top">
+        <div class="brand" onclick="openTab('inicio')">
+          <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vg" x1="0" y1="0" x2="64" y2="64">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="50%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#E6A36B"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="#10182A" stroke="url(#vg)" stroke-width="2.5"/>
+            <path d="M32 13c10.5 0 19 8.5 19 19s-8.5 19-19 19c-8.5 0-15-6.5-15-14s5.5-12 12-12 9.5 4.2 9.5 8.5-3.2 6.5-6.5 6.5" stroke="url(#vg)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="32" cy="34" r="3.2" fill="#FFFFFF"/>
+          </svg>
+          <div class="brand-text">
+            <strong>CG VORTEX</strong>
+            <span>Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button class="tab-btn active" data-tab="inicio" onclick="openTab('inicio')">Início</button>
+        <button class="tab-btn" data-tab="projetos" onclick="openTab('projetos')">Projetos</button>
+        <button class="tab-btn" data-tab="servicos" onclick="openTab('servicos')">Catálogo</button>
+        <button class="tab-btn" data-tab="contato" onclick="openTab('contato')">Contato</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABA: INÍCIO -->
+    <section id="tab-inicio" class="tab-panel active">
+      <div class="container hero-wrap">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Tecnologia &amp; Design sem limites
+        </div>
+
+        <h1 class="hero-title">
+          CG VORTEX
+          <span class="studio-sub">STUDIO</span>
+        </h1>
+        <div class="hero-author">Gustavo Nunes — Desenvolvedor Web</div>
+
+        <p class="hero-desc">
+          Sites ultrarrápidos, sistemas de campeonatos e painéis de controle feitos para rodar liso no celular. Conheça os projetos no ar e veja exatamente o que cada solução entrega.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-red" onclick="openTab('servicos')">
+            Ver Catálogo de Sistemas →
+          </button>
+          <button class="btn btn-outline" onclick="openTab('projetos')">
+            Projetos no Ar
+          </button>
+        </div>
+
+        <div class="glass-badges">
+          <div class="float-card fc-1"><span class="fc-icon">⚡</span> Carregamento Ultrarrápido</div>
+          <div class="float-card fc-2"><span class="fc-icon">📍</span> Mocajuba - PA</div>
+          <div class="float-card fc-3"><span class="fc-icon">🚀</span> 100% Otimizado</div>
+          <div class="float-card fc-4"><span class="fc-icon">📱</span> Pronto pro Celular</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA: PROJETOS -->
+    <section id="tab-projetos" class="tab-panel">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">⚡ Vitrine de Projetos</div>
+          <h2>Sistemas Reais no Ar</h2>
+          <p>Projetos oficiais desenvolvidos do zero em Mocajuba - PA. Clique para abrir e testar diretamente.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-preview preview-copao preview-has-img">
+              <img src="copao.jpg" alt="Prévia do sistema 8º Copão Nossa Senhora da Conceição" class="project-shot" decoding="async" onerror="this.style.display='none'; this.parentElement.classList.remove('preview-has-img'); this.nextElementSibling.style.display='block';" />
+              <div class="device-laptop" style="display:none;">
+                <div class="mock-topbar">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span>COPÃO • OFICIAL</span>
+                </div>
+                <div class="mock-label">8º Copão N. S. da Conceição</div>
+                <div class="mock-score">
+                  <span>TIME A</span>
+                  <span style="color: #ff4d5e;">3 × 2</span>
+                  <span>TIME B</span>
+                </div>
+                <div class="mock-bars">
+                  <div class="mock-bar">Tabela</div>
+                  <div class="mock-bar">Artilharia</div>
+                  <div class="mock-bar">Ao Vivo</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>8º Copão — N. S. da Conceição</h3>
+              <p>Plataforma completa de futsal masculino em Mocajuba - PA com placar ao vivo, tabela de classificação, artilharia e gestão completa.</p>
+              <div class="tags">
+                <span class="tag">Sistema Completo</span>
+                <span class="tag tag-copper">Placar ao Vivo</span>
+                <span class="tag">Tabela &amp; Artilharia</span>
+              </div>
+              <div class="project-links">
+                <a href="https://copao-mocajuba-oficial.pages.dev/" target="_blank" rel="noopener" class="btn btn-red btn-sm">
+                  Abrir Site Oficial →
+                </a>
+                <button class="btn btn-ghost btn-sm" onclick="openModal('campeonato')">
+                  O que vem nesse modelo
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-jogos preview-has-img">
+              <img src="jogos.jpg" alt="Prévia do sistema Jogos Escolares Oficial de Mocajuba" class="project-shot" decoding="async" onerror="this.style.display='none'; this.parentElement.classList.remove('preview-has-img'); this.nextElementSibling.style.display='block';" />
+              <div class="device-laptop" style="display:none;">
+                <div class="mock-topbar">
+                  <div class="mock-dots"><span></span><span></span><span></span></div>
+                  <span>JOGOS ESCOLARES</span>
+                </div>
+                <div class="mock-label">Jogos Escolares Oficial</div>
+                <div class="mock-score">
+                  <span>ESCOLA</span>
+                  <span style="color: var(--sky);">VS</span>
+                  <span>ESCOLA</span>
+                </div>
+                <div class="mock-bars">
+                  <div class="mock-bar">Jogos</div>
+                  <div class="mock-bar">Placar</div>
+                  <div class="mock-bar">Tabela</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>Jogos Escolares Oficial</h3>
+              <p>Meu primeiro projeto oficial: página pública rápida e organizada para acompanhamento das partidas, horários e resultados escolares.</p>
+              <div class="tags">
+                <span class="tag">Meu 1º Projeto</span>
+                <span class="tag tag-copper">Tabela &amp; Jogos</span>
+                <span class="tag">100% Mobile</span>
+              </div>
+              <div class="project-links">
+                <a href="https://jogos-escolares-oficial.pages.dev/" target="_blank" rel="noopener" class="btn btn-red btn-sm">
+                  Abrir Site Oficial →
+                </a>
+                <button class="btn btn-ghost btn-sm" onclick="openModal('campeonato')">
+                  O que vem nesse modelo
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA: CATÁLOGO (ex-Serviços) -->
+    <section id="tab-servicos" class="tab-panel">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">🚀 Catálogo de Soluções</div>
+          <h2>O que a CG Vortex Entrega</h2>
+          <p>Escolha um modelo para ver todos os detalhes dentro do próprio site antes de decidir.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon">🏆</div>
+              <span class="service-cat">Esportes</span>
+            </div>
+            <h3>Sistema de Campeonatos</h3>
+            <p>Organização profissional para torneios de futsal, futebol e jogos escolares, sem depender de PDF em grupo.</p>
+            <ul class="service-features">
+              <li>Tabela e artilharia</li>
+              <li>Placar ao vivo</li>
+              <li>Pronto pro celular</li>
+            </ul>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('campeonato')">
+              Ver detalhes
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon">📋</div>
+              <span class="service-cat">Comércio</span>
+            </div>
+            <h3>Cardápio &amp; Catálogo</h3>
+            <p>Página rápida para mostrar seus produtos, fotos e preços com organização de vitrine.</p>
+            <ul class="service-features">
+              <li>Categorias e busca rápida</li>
+              <li>Fotos e preços claros</li>
+              <li>Link direto pro cliente</li>
+            </ul>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('cardapio')">
+              Ver detalhes
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon">🔗</div>
+              <span class="service-cat">Instagram</span>
+            </div>
+            <h3>Link na Bio</h3>
+            <p>Cartão digital moderno para concentrar contatos, localização, cardápio e redes sociais em um único link.</p>
+            <ul class="service-features">
+              <li>Visual com a sua marca</li>
+              <li>Botões organizados</li>
+              <li>Abre em 1 segundo</li>
+            </ul>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('bio')">
+              Ver detalhes
+            </button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="service-icon">💻</div>
+              <span class="service-cat">Sob Medida</span>
+            </div>
+            <h3>Site &amp; Painel Simples</h3>
+            <p>Para quem quer uma página própria ou um painel simples para organizar encomendas, clientes e pagamentos.</p>
+            <ul class="service-features">
+              <li>Layout personalizado</li>
+              <li>Leve e sem travamentos</li>
+              <li>Fácil de usar no dia a dia</li>
+            </ul>
+            <button class="btn btn-outline btn-sm" style="width:100%;" onclick="openModal('painel')">
+              Ver detalhes
+            </button>
+          </article>
+        </div>
+
+        <div class="process-section">
+          <div class="section-header">
+            <div class="section-tag">⚡ Processo Claro</div>
+            <h2>Como Funciona</h2>
+            <p>Da ideia ao site no ar em 3 etapas simples.</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">01</div>
+              <h3>Escolha do Modelo</h3>
+              <p>Você vê os projetos no ar e o catálogo aqui no site para definir o que faz sentido pro seu negócio ou evento.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">02</div>
+              <h3>Criação &amp; Prévia</h3>
+              <p>Desenvolvo o visual e as funções com as suas cores e dados, e envio uma prévia para você aprovar.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">03</div>
+              <h3>Publicação</h3>
+              <p>Tudo aprovado, o site vai pro ar leve, rápido e pronto para ser compartilhado no celular e redes sociais.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <div class="section-header">
+            <div class="section-tag">❓ Dúvidas Frequentes</div>
+            <h2>Antes de Contratar</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Funciona bem em qualquer celular?</summary>
+              <p>Sim. Todo site é construído pensando primeiro no celular, carregando rápido pelo link sem precisar baixar aplicativo.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Precisa pagar mensalidade?</summary>
+              <p>Depende do tipo de projeto. Páginas simples e portfólios não precisam de mensalidade pesada — tudo é combinado de forma transparente antes de começar.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Dá para atualizar placares, horários ou preços depois?</summary>
+              <p>Sim. A estrutura é organizada para facilitar a atualização das informações sem quebrar o visual da página.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Como faço para tirar uma dúvida ou pedir orçamento?</summary>
+              <p>É só ir na aba <strong>Contato</strong> e chamar no WhatsApp ou Instagram quando você já tiver visto os modelos e quiser conversar.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA: CONTATO -->
+    <section id="tab-contato" class="tab-panel">
+      <div class="container">
+        <div class="cta-box">
+          <div class="section-tag">💬 Contato &amp; Dúvidas</div>
+          <h2>Ficou com alguma dúvida ou quer fechar um projeto?</h2>
+          <p>Atendimento direto com quem desenvolve. Chame apenas quando quiser tirar alguma dúvida, pedir orçamento ou encomendar seu site.</p>
+
+          <div class="contact-info-grid">
+            <div class="info-item">
+              <strong>Responsável</strong>
+              <span>Gustavo Nunes</span>
+            </div>
+            <div class="info-item">
+              <strong>Localização</strong>
+              <span>Mocajuba - PA</span>
+            </div>
+            <div class="info-item">
+              <strong>Atendimento</strong>
+              <span>WhatsApp &amp; Instagram</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/5591985148034?text=Ol%C3%A1%20Gustavo!%20Vi%20o%20site%20da%20CG%20Vortex%20Studio%20e%20queria%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" class="btn btn-red">
+              WhatsApp: (91) 98514-8034
+            </a>
+            <a href="https://instagram.com/gu_tavinho_o" target="_blank" rel="noopener" class="btn btn-outline">
+              Instagram: @gu_tavinho_o
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Detalhes -->
+  <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target === this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModal()" aria-label="Fechar janela">×</button>
+      <span id="modalBadge" class="modal-badge"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" class="modal-desc"></p>
+
+      <div class="modal-box">
+        <strong>O que vem incluso</strong>
+        <ul id="modalList" class="modal-list"></ul>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" type="button" onclick="closeModal()">Fechar</button>
+        <a id="modalWaLink" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+          Tenho interesse / Tirar dúvida
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-content">
+      <div>Desenvolvido por <strong>Gustavo Nunes</strong> — CG Vortex Studio © 2026</div>
+      <div class="footer-links">
+        <a href="https://wa.me/5591985148034?text=Ol%C3%A1%20Gustavo!%20Vim%20pelo%20site%20da%20CG%20Vortex%20Studio." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://instagram.com/gu_tavinho_o" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const VALID_TABS = ['inicio', 'projetos', 'servicos', 'contato'];
+
+    const CATALOG_DATA = {
+      campeonato: {
+        badge: 'Esportes & Torneios',
+        title: 'Sistema de Campeonatos',
+        desc: 'Feito para organizadores de futsal, futebol e jogos escolares que querem passar credibilidade e parar de mandar tabela em PDF nos grupos.',
+        items: [
+          'Página pública leve para abrir em qualquer celular',
+          'Tabela de classificação e lista de jogos por rodada',
+          'Artilharia e destaque de placar ao vivo',
+          'Visual personalizado com nome e escudo do torneio'
+        ],
+        waText: 'Olá Gustavo! Vi os detalhes do Sistema de Campeonatos no site da CG Vortex e queria tirar uma dúvida.'
+      },
+      cardapio: {
+        badge: 'Comércio Local',
+        title: 'Cardápio & Catálogo Digital',
+        desc: 'Ideal para lanchonetes, lojas e autônomos que precisam mostrar seus produtos de forma limpa e organizada no link do Instagram ou WhatsApp.',
+        items: [
+          'Produtos separados por categoria com foto e preço',
+          'Layout limpo e fácil de ler no celular',
+          'Endereço, horário de funcionamento e contato em destaque',
+          'Link próprio para compartilhar na bio e nos status'
+        ],
+        waText: 'Olá Gustavo! Vi os detalhes do Cardápio / Catálogo Digital no site da CG Vortex e queria tirar uma dúvida.'
+      },
+      bio: {
+        badge: 'Presença Digital',
+        title: 'Link na Bio Profissional',
+        desc: 'Um cartão de visitas digital rápido para substituir links comuns e deixar o perfil da sua empresa ou projeto com cara profissional.',
+        items: [
+          'Design alinhado com as cores da sua marca',
+          'Botões diretos para redes sociais, mapa e contato',
+          'Carregamento instantâneo no celular',
+          'Pronto para colocar na bio do Instagram'
+        ],
+        waText: 'Olá Gustavo! Vi os detalhes do Link na Bio no site da CG Vortex e queria tirar uma dúvida.'
+      },
+      painel: {
+        badge: 'Organização & Controle',
+        title: 'Site & Painel Simples',
+        desc: 'Pensado para pequenos negócios que querem sair do caderno e acompanhar encomendas, clientes e pagamentos em uma tela simples.',
+        items: [
+          'Resumo rápido de vendas e valores a receber',
+          'Visualização em lista ou cards',
+          'Cadastro simples de clientes e pedidos',
+          'Feito sob medida conforme a rotina do negócio'
+        ],
+        waText: 'Olá Gustavo! Vi os detalhes do Site & Painel Simples no site da CG Vortex e queria tirar uma dúvida.'
+      }
+    };
+
+    function openTab(tabName, updateHash = true) {
+      if (!VALID_TABS.includes(tabName)) tabName = 'inicio';
+
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      const panel = document.getElementById('tab-' + tabName);
+      const btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      if (updateHash) {
+        history.replaceState(null, '', '#' + tabName);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function openModal(key) {
+      const data = CATALOG_DATA[key];
+      if (!data) return;
+
+      document.getElementById('modalBadge').textContent = data.badge;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalDesc').textContent = data.desc;
+
+      const list = document.getElementById('modalList');
+      list.innerHTML = data.items.map(item => `<li>${item}</li>`).join('');
+
+      const waLink = document.getElementById('modalWaLink');
+      waLink.href = `https://wa.me/5591985148034?text=${encodeURIComponent(data.waText)}`;
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function syncTabFromHash() {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (VALID_TABS.includes(hash)) {
+        openTab(hash, false);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', syncTabFromHash);
+    window.addEventListener('hashchange', syncTabFromHash);
+  </script>
+</body>
+</html>
