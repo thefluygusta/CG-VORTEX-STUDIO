@@ -500,14 +500,13 @@
 
       <div class="demo-alert">
         <strong>Modo protótipo local:</strong> dados salvos apenas neste navegador. Não cadastre clientes nem pagamentos reais até conectar ao Supabase (previsto para 05/01/2027).<br />
-        Senha provisória: <strong>vortex2026</strong>
       </div>
 
       <form id="loginForm">
         <div class="field" style="text-align:left; margin-bottom:14px;">
           <label for="loginPass">Senha de acesso</label>
-          <input id="loginPass" type="password" placeholder="Digite a senha provisória" required />
-        </div>
+        <input id="loginPass" type="password" placeholder="Digite sua senha" required />
+</div>
         <button type="submit" class="btn btn-primary btn-block">Entrar no Painel</button>
         <div id="loginError" class="login-error"></div>
       </form>
@@ -880,7 +879,7 @@
   <script>
     const STORAGE_KEY = 'cg_vortex_admin_v2_demo';
     const AUTH_KEY = 'cg_vortex_admin_auth';
-    const DEMO_PASS = 'vortex2026';
+    const DEMO_PASS = '161853GG';
 
     const DEFAULT_DATA = {
       settings: {
@@ -968,8 +967,7 @@
         document.getElementById('loginError').textContent = '';
         showApp();
       } else {
-        document.getElementById('loginError').textContent = 'Senha incorreta. (Provisória: vortex2026)';
-      }
+document.getElementById('loginError').textContent = 'Senha incorreta.';      }
     });
 
     function showApp() {
